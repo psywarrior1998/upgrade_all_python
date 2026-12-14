@@ -287,8 +287,9 @@ def upgrade(
             f"[red]Failed upgrades (no rollback):[/red] {results[UpgradeStatus.UPGRADE_FAILED]}"
         )
         for pkg_name, error in failed_upgrades_no_rollback:
+            first_line = error.splitlines()[0] if error else "Unknown error"
             console.print(
-                f"  - [bold]{pkg_name}[/bold]: {error.splitlines()[0]}"
+                f"  - [bold]{pkg_name}[/bold]: {first_line}"
             )  # Show first line of error
     if results[UpgradeStatus.ROLLBACK_FAILED] > 0:
         console.print(
